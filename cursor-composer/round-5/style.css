@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: Nunito, system-ui, sans-serif;
+  background: #f6ebe0;
+  color: #3d2c24;
+}
+
+.site-preview {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  padding-bottom: 12rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(210 140 90 / 25%) 0%, transparent 55%),
+  #f6ebe0;
+}
+
+.site-preview p {
+  margin: 0;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.5rem;
+  text-align: center;
+  opacity: 0.35;
+  text-wrap: balance;
+}
+
+.consent {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 1rem;
+  background: linear-gradient(to top, rgb(61 44 36 / 18%), transparent);
+}
+
+.consent__inner {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.35rem;
+  border-radius: 1rem;
+  background: #fffaf5;
+  border: 1px solid rgb(61 44 36 / 12%);
+  box-shadow: 0 -0.25rem 2rem rgb(61 44 36 / 12%);
+}
+
+.consent__crumb {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.consent__title {
+  margin: 0 0 0.5rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.consent__desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: #5c4a40;
+}
+
+.consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.consent__accept,
+.consent__essential {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 0;
+}
+
+.consent__accept {
+  background: #c45c26;
+  color: #fffaf5;
+}
+
+.consent__essential {
+  background: transparent;
+  color: #3d2c24;
+  border: 1px solid rgb(61 44 36 / 25%);
+}
+
+.consent__prefs {
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8b5a3c;
+}
+
+.consent__accept:focus-visible,
+.consent__essential:focus-visible,
+.consent__prefs:focus-visible {
+  outline: 3px solid #c45c26;
+  outline-offset: 2px;
+}
+
+@media (max-width: 28rem) {
+  .consent__prefs {
+    margin-inline-start: 0;
+    width: 100%;
+    text-align: center;
+  }
+}

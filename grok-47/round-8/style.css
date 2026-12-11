@@ -1,0 +1,184 @@
+:root {
+  color-scheme: light dark;
+  --stage: #eadcc8;
+  --paper: #fffaf3;
+  --ink: #2a2118;
+  --muted: #5c4a38;
+  --line: #e4d3bc;
+  --butter: #8a5a12;
+  --focus: #0b57d0;
+  --font: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stage: #1a140e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background: var(--stage);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvb;
+  padding: 1.5rem;
+}
+
+.card {
+  container: card / inline-size;
+  display: grid;
+  inline-size: min(100%, 40rem);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 1.1rem 2.2rem color-mix(in oklab, black 14%, transparent);
+}
+
+.card > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+header,
+.body,
+footer {
+  padding-inline: 1.25rem;
+}
+
+header {
+  padding-block: 1.15rem 0.3rem;
+}
+
+.kicker,
+.meta dt,
+h2 {
+  font-family: var(--sans);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+
+h1 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: clamp(2rem, 1.4rem + 2cqi, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+header p,
+footer p,
+li {
+  text-wrap: pretty;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.meta dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta dd {
+  margin: 0.1rem 0 0;
+  font-weight: 650;
+}
+
+h2 {
+  margin: 1.1rem 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+}
+
+li {
+  margin-block: 0.2rem;
+}
+
+footer {
+  padding-block: 0.3rem 1.15rem;
+}
+
+footer p {
+  margin: 0.8rem 0 0;
+  padding-block-start: 0.8rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@container card (inline-size > 36rem) {
+  .card:has(> svg) {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .card:has(> svg) > svg {
+    grid-row: 1 / -1;
+    block-size: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .kicker,
+  h2,
+  .meta dt,
+  footer p {
+    color: CanvasText;
+  }
+}

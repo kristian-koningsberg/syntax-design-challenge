@@ -1,0 +1,243 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbf6ee;
+  --ink: #2a1a12;
+  --muted: #5c4336;
+  --crust: #6b3a22;
+  --card: #fffaf3;
+  --banner: #fffaf3;
+  --line: #e4d3c4;
+  --focus: #0b57d0;
+  --font: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a120e;
+    --ink: #f8f1e8;
+    --muted: #e0cbbd;
+    --crust: #e7b08a;
+    --card: #261910;
+    --banner: #261910;
+    --line: #4a3428;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.top,
+main {
+  inline-size: min(100% - 2.5rem, 40rem);
+  margin-inline: auto;
+}
+
+.top {
+  padding-block: 1.4rem 0.4rem;
+}
+
+.mark {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crust);
+}
+
+.street {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+main {
+  padding-block-end: 9rem;
+}
+
+h1 {
+  margin: 0.6rem 0 0.4rem;
+  font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lede,
+.loaves p,
+details p,
+.consent p {
+  text-wrap: pretty;
+}
+
+.lede {
+  margin: 0 0 1.2rem;
+  max-inline-size: 38rem;
+  font-size: 1.15rem;
+}
+
+.loaves {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loaves li {
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.loaves h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+
+.loaves p,
+details p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+details {
+  margin-block-start: 1rem;
+}
+
+summary {
+  font-family: var(--sans);
+  font-weight: 700;
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.consent {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding:
+    0.75rem
+    max(1rem, env(safe-area-inset-right, 0px))
+    max(0.75rem, env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-left, 0px));
+  background: var(--banner);
+  color: var(--ink);
+  border-block-start: 1px solid var(--line);
+  box-shadow: 0 -0.4rem 1.2rem color-mix(in oklab, black 8%, transparent);
+}
+
+.consent__copy {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.consent h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.consent p {
+  margin: 0.15rem 0 0;
+  max-inline-size: 65ch;
+}
+
+.consent a {
+  color: var(--crust);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  min-block-size: 3rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[value="accept"] {
+  border: 2px solid transparent;
+  background: var(--crust);
+  color: #fffaf3;
+}
+
+button[value="essential"] {
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  button[value="accept"] {
+    color: #2a1a12;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  button,
+  summary {
+    min-block-size: 3.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .loaves li,
+  .consent,
+  button {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .mark,
+  .consent a,
+  .loaves p,
+  details p {
+    color: CanvasText;
+  }
+}

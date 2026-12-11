@@ -1,0 +1,213 @@
+:root {
+  color-scheme: light dark;
+  --stage: #2c181c;
+  --paper: #f3eee4;
+  --ink: #1c140f;
+  --muted: #5c4636;
+  --rule: #8a5a28;
+  --focus: #0b57d0;
+  --font: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stage: #140c0e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background: var(--stage);
+  color: var(--paper);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvb;
+  padding: 1.5rem;
+}
+
+.ticket {
+  container: ticket / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  inline-size: min(100%, 46rem);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, white 50%, transparent),
+    0 1.25rem 2.5rem color-mix(in oklab, black 40%, transparent);
+}
+
+.ticket__body {
+  flex: 1 1 20rem;
+  min-inline-size: min(100%, 16rem);
+  padding: 1.5rem 1.6rem 1.4rem;
+}
+
+.kicker,
+.admit,
+.facts dt,
+.stub-facts dt,
+.code {
+  font-family: var(--sans);
+}
+
+.kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 1.4rem + 3cqi, 3.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tour {
+  margin: 0.55rem 0 1.35rem;
+  font-size: 1.15rem;
+  font-style: italic;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.9rem 1.2rem;
+  margin: 0;
+}
+
+.facts dt,
+.stub-facts dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts dd,
+.stub-facts dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+}
+
+.ticket__stub {
+  flex: 1 1 11.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-inline-size: min(100%, 10rem);
+  padding: 1.25rem 1.2rem 1.15rem 1.55rem;
+  border-inline-start: 1px dashed var(--rule);
+  background-image: radial-gradient(
+    circle at 0 0.7rem,
+    var(--stage) 0.38rem,
+    transparent 0.42rem
+  );
+  background-size: 100% 1.4rem;
+  background-repeat: repeat-y;
+}
+
+.admit {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rule);
+}
+
+.seat {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.6rem + 2cqi, 3.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.seat span {
+  color: var(--rule);
+}
+
+.stub-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  margin: 0;
+}
+
+.barcode {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 9rem;
+  block-size: auto;
+  margin-block-start: auto;
+  color: var(--ink);
+}
+
+.code {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+@container ticket (inline-size < 34rem) {
+  .ticket__stub {
+    flex-basis: 100%;
+    padding: 1.35rem 1.25rem 1.15rem;
+    border-inline-start: 0;
+    border-block-start: 1px dashed var(--rule);
+    background-image: radial-gradient(
+      circle at 0.7rem 0,
+      var(--stage) 0.38rem,
+      transparent 0.42rem
+    );
+    background-size: 1.4rem 100%;
+    background-repeat: repeat-x;
+  }
+}
+
+@media (forced-colors: active) {
+  .ticket,
+  .ticket__stub {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    background-image: none;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .kicker,
+  .admit,
+  .facts dt,
+  .stub-facts dt,
+  .seat span {
+    color: CanvasText;
+  }
+}

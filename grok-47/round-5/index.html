@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hearth &amp; Rye</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="mark">Hearth &amp; Rye</p>
+      <p class="street">Birch Street · the corner bakery</p>
+    </header>
+
+    <main>
+      <h1>Today’s bake</h1>
+      <p class="lede">Out of the oven before the street is fully awake. What’s left is on the counter.</p>
+      <ul class="loaves">
+        <li>
+          <h2>Country rye</h2>
+          <p>Caraway, a dark crust, and a crumb that keeps until tomorrow.</p>
+        </li>
+        <li>
+          <h2>Morning bun</h2>
+          <p>Cardamom sugar. Gone by ten, most days.</p>
+        </li>
+        <li>
+          <h2>Seeded tin</h2>
+          <p>Sunflower and flax. Toasts cleanly.</p>
+        </li>
+      </ul>
+      <details id="privacy">
+        <summary>Hours and the counter</summary>
+        <p>Wednesday to Sunday, 7:30 to 14:00. We close when the last loaf is gone.</p>
+      </details>
+    </main>
+
+    <form class="consent" action="/privacy-choice" method="post" aria-labelledby="cookie-title">
+      <div class="consent__copy">
+        <h2 id="cookie-title">Cookies</h2>
+        <p>
+          One cookie remembers what you set aside in the basket. We don’t use it
+          for ads.
+          <a href="#privacy">Privacy note</a>
+        </p>
+      </div>
+      <div class="actions">
+        <button type="submit" name="choice" value="accept">Accept</button>
+        <button type="submit" name="choice" value="essential">Essential only</button>
+      </div>
+    </form>
+  </body>
+</html>

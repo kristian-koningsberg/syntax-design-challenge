@@ -1,0 +1,180 @@
+:root {
+  color-scheme: light dark;
+  --stage: #d9d3c4;
+  --card: #12182b;
+  --ink: #f4f0e6;
+  --muted: #d9d0c0;
+  --gold: #e4c56a;
+  --gold-ink: #2a2208;
+  --line: #3a4668;
+  --focus: #e4c56a;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: Didot, "Bodoni MT", "Times New Roman", serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stage: #070910;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background:
+    radial-gradient(circle at 20% 10%, #2a2418, transparent 28%),
+    var(--stage);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvb;
+  padding: 1.5rem;
+}
+
+.card {
+  inline-size: min(100%, 22rem);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, #7ec8ff 55%, transparent), transparent 28%),
+    linear-gradient(210deg, color-mix(in oklab, #ff7ad9 40%, transparent), transparent 32%),
+    var(--card);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 6px color-mix(in oklab, var(--card) 80%, black),
+    0 0 0 8px var(--gold),
+    0 1.2rem 2rem color-mix(in oklab, black 35%, transparent);
+}
+
+.card > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+header,
+.body,
+footer {
+  padding-inline: 1rem;
+}
+
+header {
+  padding-block-start: 0.9rem;
+}
+
+.set {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1 {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+  font-weight: 550;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.stats {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0.3rem;
+}
+
+.stats div {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+dt,
+dd {
+  margin: 0;
+}
+
+dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+dd {
+  display: contents;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+
+.bar {
+  display: block;
+  block-size: 0.4rem;
+  border: 1px solid var(--gold);
+  background: linear-gradient(to right, var(--gold) var(--p), transparent 0);
+}
+
+h2 {
+  margin: 0.85rem 0 0.2rem;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.body p,
+footer p {
+  margin: 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+footer {
+  padding-block: 0.75rem 1rem;
+}
+
+footer p {
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--line);
+  font-style: italic;
+}
+
+@media (forced-colors: active) {
+  .card,
+  .bar {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .set,
+  dt,
+  h2,
+  .body p,
+  footer p {
+    color: CanvasText;
+  }
+
+  .bar {
+    background: CanvasText;
+  }
+}

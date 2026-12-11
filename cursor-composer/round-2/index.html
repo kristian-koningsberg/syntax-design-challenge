@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field Notes newsletter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="signup" aria-labelledby="signup-heading">
+        <div class="signup__brand">
+          <p class="signup__kicker">Quarterly print · Since 2019</p>
+          <h1 id="signup-heading" class="signup__title">Field Notes</h1>
+          <p class="signup__tagline">
+            Essays on urban ecology, slow travel, and the patches of wild we still find between
+            sidewalks.
+          </p>
+        </div>
+        <form class="signup__form" method="get" action="#">
+          <label class="signup__field">
+            <span class="signup__label">Email address</span>
+            <input
+              class="signup__input"
+              type="email"
+              name="email"
+              placeholder="you@mailbox.com"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <button class="signup__button" type="submit">Get the next issue</button>
+          <p class="signup__fine">
+            One email per quarter. Unsubscribe anytime. We never sell your address.
+          </p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

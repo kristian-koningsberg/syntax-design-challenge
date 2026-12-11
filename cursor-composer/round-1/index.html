@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concert ticket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <article class="ticket" aria-label="Concert admission ticket">
+        <div class="ticket__main">
+          <p class="ticket__venue">Red Rocks Amphitheatre</p>
+          <h1 class="ticket__artist">Khruangbin</h1>
+          <p class="ticket__tour">The Universe Smiles Upon You — Live</p>
+          <dl class="ticket__meta">
+            <div>
+              <dt>Date</dt>
+              <dd><time datetime="2026-08-14">Fri, Aug 14, 2026</time></dd>
+            </div>
+            <div>
+              <dt>Doors</dt>
+              <dd>6:30 PM</dd>
+            </div>
+            <div>
+              <dt>Section</dt>
+              <dd>GA Lawn</dd>
+            </div>
+          </dl>
+          <p class="ticket__price">$89.50 <span>incl. fees</span></p>
+        </div>
+        <div class="ticket__stub">
+          <p class="ticket__stub-label">Admit One</p>
+          <p class="ticket__stub-code" aria-hidden="true">KRBG-0826-4471</p>
+          <div class="ticket__barcode" role="img" aria-label="Barcode"></div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

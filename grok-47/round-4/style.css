@@ -1,0 +1,232 @@
+:root {
+  color-scheme: dark;
+  --stage: #070707;
+  --card: #111111;
+  --ink: #f7f4ea;
+  --muted: #d9d3c4;
+  --yellow: #ffe566;
+  --pink: #ff4d6d;
+  --focus: #ffe566;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background:
+    radial-gradient(circle at 80% 0%, #2a1020, transparent 36%),
+    var(--stage);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvb;
+  padding: 1.5rem;
+}
+
+.card {
+  container: card / inline-size;
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  inline-size: min(100%, 40rem);
+  padding: 1.4rem 1.4rem 1.15rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid #2a2a2a;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--yellow) 25%, transparent),
+    0 1.4rem 2.8rem color-mix(in oklab, black 45%, transparent);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 0.45rem;
+  background: linear-gradient(to bottom var(--in-oklab), var(--yellow), var(--pink));
+}
+
+:root {
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+.show {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.episode {
+  margin: 0.8rem 0 0.35rem;
+  font-size: clamp(2.4rem, 1.5rem + 4cqi, 4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.episode span {
+  display: block;
+  margin-block-end: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.55rem, 1.2rem + 1.5cqi, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.copy p {
+  margin: 0;
+  max-inline-size: 58ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin: 0.9rem 0 0;
+}
+
+dt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+dd {
+  margin: 0.12rem 0 0;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+footer a:first-child {
+  background: var(--yellow);
+  color: #1a1400;
+}
+
+footer a:last-child {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.card:has(a.card-link) a:not(.card-link) {
+  position: relative;
+  z-index: 1;
+}
+
+.card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card a.card-link:focus-visible {
+  outline: none;
+}
+
+.card:has(a.card-link:hover) {
+  border-color: var(--yellow);
+}
+
+.card:has(a.card-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+a:focus-visible,
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.vh {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .card,
+  footer a {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .card::before {
+    background: CanvasText;
+  }
+
+  .show,
+  .episode span,
+  dt,
+  .copy p {
+    color: CanvasText;
+  }
+}

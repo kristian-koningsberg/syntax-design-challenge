@@ -1,0 +1,206 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  background:
+    radial-gradient(circle at 20% 0%, #ff6b35 0%, transparent 45%),
+    radial-gradient(circle at 80% 100%, #4ecdc4 0%, transparent 40%),
+    #1a0f1f;
+  color: #f8f4ef;
+}
+
+.stage {
+  width: min(42rem, 100%);
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-radius: 1rem;
+  overflow: clip;
+  box-shadow:
+    0 1.5rem 4rem rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 12%);
+  background: linear-gradient(135deg, #2d1b3d 0%, #1e1228 55%, #0f0a14 100%);
+  border: 1px solid rgb(255 255 255 / 10%);
+}
+
+.ticket__main {
+  padding: 2rem 2rem 1.75rem;
+}
+
+.ticket__venue {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ff9f68;
+}
+
+.ticket__artist {
+  margin: 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.75rem, 8vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.ticket__tour {
+  margin: 0.5rem 0 1.75rem;
+  font-size: 0.85rem;
+  color: rgb(248 244 239 / 72%);
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+.ticket__meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.ticket__meta dt {
+  margin: 0 0 0.25rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgb(248 244 239 / 50%);
+}
+
+.ticket__meta dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ticket__price {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.ticket__price span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgb(248 244 239 / 55%);
+}
+
+.ticket__stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 5.5rem;
+  padding: 1rem 0.75rem;
+  background: repeating-linear-gradient(
+    -90deg,
+    rgb(255 255 255 / 6%) 0 0.35rem,
+    transparent 0.35rem 0.7rem
+  );
+  border-inline-start: 2px dashed rgb(255 255 255 / 22%);
+  position: relative;
+}
+
+.ticket__stub::before,
+.ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: -0.65rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #1a0f1f;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+.ticket__stub::before {
+  top: -0.65rem;
+}
+
+.ticket__stub::after {
+  bottom: -0.65rem;
+}
+
+.ticket__stub-label {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #4ecdc4;
+}
+
+.ticket__stub-code {
+  margin: 0;
+  font-size: 0.55rem;
+  color: rgb(248 244 239 / 45%);
+  writing-mode: vertical-rl;
+}
+
+.ticket__barcode {
+  width: 2.5rem;
+  height: 4.5rem;
+  background: repeating-linear-gradient(
+    90deg,
+    #f8f4ef 0 2px,
+    transparent 2px 4px,
+    #f8f4ef 4px 5px,
+    transparent 5px 8px,
+    #f8f4ef 8px 10px,
+    transparent 10px 13px,
+    #f8f4ef 13px 14px,
+    transparent 14px 18px
+  );
+  opacity: 0.85;
+}
+
+@media (max-width: 32rem) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket__stub {
+    width: 100%;
+    flex-direction: row;
+    padding: 1rem 1.25rem;
+    border-inline-start: 0;
+    border-block-start: 2px dashed rgb(255 255 255 / 22%);
+  }
+
+  .ticket__stub::before {
+    left: -0.65rem;
+    top: -0.65rem;
+  }
+
+  .ticket__stub::after {
+    left: auto;
+    right: -0.65rem;
+    top: -0.65rem;
+    bottom: auto;
+  }
+
+  .ticket__stub-label,
+  .ticket__stub-code {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .ticket__barcode {
+    width: 5rem;
+    height: 2rem;
+    margin-inline-start: auto;
+  }
+}

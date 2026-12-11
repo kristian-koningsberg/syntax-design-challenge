@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal — Newsletter signup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="signup" aria-labelledby="signup-title">
+        <p class="signup__brand">Signal</p>
+        <h1 id="signup-title" class="signup__title">Ideas that cut through the noise</h1>
+        <p class="signup__lede">
+          A weekly magazine for curious minds — design, culture, and the systems
+          shaping tomorrow. One sharp dispatch every Thursday.
+        </p>
+        <form class="signup__form" action="#" method="post">
+          <label class="field">
+            <span class="field__label">Email address</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              required
+              placeholder="you@example.com"
+              enterkeyhint="send"
+            />
+          </label>
+          <button type="submit">Join the list</button>
+        </form>
+        <p class="signup__fine">Free. Unsubscribe anytime. No spam — just Signal.</p>
+      </section>
+    </main>
+  </body>
+</html>

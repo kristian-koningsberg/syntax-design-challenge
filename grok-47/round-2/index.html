@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kestrel — the field dispatch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="spread">
+      <header class="mast">
+        <p class="issue">Issue 27 · Winter</p>
+        <h1>Kestrel</h1>
+        <p class="dek">
+          A magazine of weather, walking, and the towns in between. Printed in
+          Bergen, read wherever the light lasts.
+        </p>
+      </header>
+
+      <form class="signup" action="/subscribe" method="post" aria-labelledby="signup-title">
+        <p class="eyebrow">Newsletter</p>
+        <h2 id="signup-title">The field dispatch</h2>
+        <p class="lede" id="signup-lede">
+          Four letters a year, plus a short note when the light changes. No ads.
+        </p>
+
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            aria-describedby="email-hint"
+          />
+          <p class="hint" id="email-hint">The address we should write to.</p>
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            enterkeyhint="done"
+            aria-describedby="name-hint"
+          />
+          <p class="hint" id="name-hint">Optional. One name is enough.</p>
+        </div>
+
+        <fieldset>
+          <legend>How often</legend>
+          <label for="quarterly">
+            <input type="radio" id="quarterly" name="cadence" value="quarterly" checked />
+            <span>With each issue</span>
+          </label>
+          <label for="monthly">
+            <input type="radio" id="monthly" name="cadence" value="monthly" />
+            <span>A shorter monthly note</span>
+          </label>
+        </fieldset>
+
+        <button type="submit">Send me Kestrel</button>
+        <p class="fine">Unsubscribe from any letter. We never share the list.</p>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart thermostat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="room">
+      <article class="thermo" aria-labelledby="thermo-title">
+        <header>
+          <h1 id="thermo-title">Living room</h1>
+          <p class="thermo__mode">Heat · Auto</p>
+        </header>
+
+        <div class="thermo__dial" aria-hidden="true">
+          <p class="thermo__temp"><span>21</span>°</p>
+          <p class="thermo__now">Now 19.4°</p>
+        </div>
+
+        <label class="control">
+          <span class="control__label">Target temperature</span>
+          <input
+            type="range"
+            name="temperature"
+            min="10"
+            max="30"
+            value="21"
+            step="0.5"
+            aria-valuetext="21 degrees"
+          />
+          <span class="control__scale" aria-hidden="true">
+            <span>10°</span>
+            <span>30°</span>
+          </span>
+        </label>
+      </article>
+    </main>
+  </body>
+</html>

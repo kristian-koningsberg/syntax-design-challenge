@@ -1,0 +1,91 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.app {
+  width: min(24rem, 100%);
+  min-height: 28rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 1rem 2.5rem rgb(17 24 39 / 8%);
+  overflow: clip;
+}
+
+.app__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.app__count {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.empty__illus {
+  margin-bottom: 1.25rem;
+  color: #9ca3af;
+}
+
+.empty__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.empty__text {
+  margin: 0 0 1.25rem;
+  max-width: 26ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4b5563;
+  text-wrap: pretty;
+}
+
+.empty__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.empty__link:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}

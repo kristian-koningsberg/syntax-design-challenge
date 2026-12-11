@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Syntax design challenge</title>
+    <link rel="stylesheet" href="shell.css" />
+  </head>
+  <body>
+    <header class="chrome">
+      <div class="chrome__main">
+        <div class="chrome__top">
+          <p class="chrome__title">Syntax design challenge</p>
+          <div class="rounds" role="group" aria-label="Select round">
+            <button type="button" class="round-btn is-active" data-round="round-1" aria-pressed="true" aria-label="Round 1">1</button>
+            <button type="button" class="round-btn" data-round="round-2" aria-pressed="false" aria-label="Round 2">2</button>
+            <button type="button" class="round-btn" data-round="round-3" aria-pressed="false" aria-label="Round 3">3</button>
+            <button type="button" class="round-btn" data-round="round-4" aria-pressed="false" aria-label="Round 4">4</button>
+            <button type="button" class="round-btn" data-round="round-5" aria-pressed="false" aria-label="Round 5">5</button>
+            <button type="button" class="round-btn" data-round="round-6" aria-pressed="false" aria-label="Round 6">6</button>
+            <button type="button" class="round-btn" data-round="round-7" aria-pressed="false" aria-label="Round 7">7</button>
+            <button type="button" class="round-btn" data-round="round-8" aria-pressed="false" aria-label="Round 8">8</button>
+            <button type="button" class="round-btn" data-round="round-9" aria-pressed="false" aria-label="Round 9">9</button>
+            <button type="button" class="round-btn" data-round="round-10" aria-pressed="false" aria-label="Round 10">10</button>
+            <button type="button" class="round-btn" data-round="round-bonus" aria-pressed="false" aria-label="Bonus round">B</button>
+          </div>
+        </div>
+        <p class="chrome__prompt" id="round-prompt" aria-live="polite">
+          Design a ticket for a concert.
+        </p>
+      </div>
+
+      <div class="chrome__controls">
+        <span class="field__label">Model</span>
+        <div class="models" role="group" aria-label="Select model">
+          <button type="button" class="model-btn is-active" data-model="cursor-auto" aria-pressed="true">Cursor Auto</button>
+          <button type="button" class="model-btn" data-model="cursor-composer" aria-pressed="false">Composer 2.5</button>
+          <button type="button" class="model-btn" data-model="grok-47" aria-pressed="false">Grok4.7 - Medium</button>
+        </div>
+      </div>
+    </header>
+
+    <iframe
+      class="design-view"
+      id="design-view"
+      name="design-view"
+      src="cursor-auto/round-1/index.html"
+      title="Round design preview"
+    ></iframe>
+
+    <script>
+      const challenges = {
+        "round-1": "Design a ticket for a concert.",
+        "round-2": "Design the sign up box for a magazine's newsletter. Make up the magazine.",
+        "round-3": "Design the message a banking app shows when a money transfer fails.",
+        "round-4": "Design and share a card for a new episode of Syntax, a web development podcast.",
+        "round-5": "Design the cookie consent banner for a neighborhood bakery's website.",
+        "round-6": "Design what email app shows when the inbox is empty.",
+        "round-7": "Design a control for a smart thermostat.",
+        "round-8": "Design a recipe card for pancakes.",
+        "round-9": "Design a business card for a private detective.",
+        "round-10": "Design a year and review card for a running app.",
+        "round-bonus": "Design a trading card for Scott Slinsky, a web developer and podcast host from Denver.",
+      };
+
+      const roundPrompt = document.getElementById("round-prompt");
+      const designView = document.getElementById("design-view");
+      const roundButtons = [...document.querySelectorAll(".round-btn")];
+      const modelButtons = [...document.querySelectorAll(".model-btn")];
+
+      let currentRound = "round-1";
+      let currentModel = "cursor-auto";
+
+      function setActiveRound(round) {
+        currentRound = round;
+        roundButtons.forEach((btn) => {
+          const active = btn.dataset.round === round;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function setActiveModel(model) {
+        currentModel = model;
+        modelButtons.forEach((btn) => {
+          const active = btn.dataset.model === model;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      function loadDesign() {
+        designView.src = `${currentModel}/${currentRound}/index.html`;
+        roundPrompt.textContent = challenges[currentRound] ?? "";
+      }
+
+      modelButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveModel(btn.dataset.model);
+          loadDesign();
+        });
+      });
+
+      roundButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveRound(btn.dataset.round);
+          loadDesign();
+        });
+      });
+    </script>
+  </body>
+</html>

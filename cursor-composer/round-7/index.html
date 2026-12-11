@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nest thermostat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <section class="thermo" aria-labelledby="thermo-label">
+        <p id="thermo-label" class="thermo__room">Living room</p>
+        <div class="thermo__dial">
+          <div class="thermo__ring" aria-hidden="true"></div>
+          <p class="thermo__temp">
+            <span class="thermo__value">72</span>
+            <span class="thermo__unit">°F</span>
+          </p>
+          <p class="thermo__mode">Heating to 74°</p>
+        </div>
+        <form class="thermo__controls">
+          <button type="button" class="thermo__step" aria-label="Decrease temperature">
+            −
+          </button>
+          <label class="thermo__slider-wrap">
+            <span class="visually-hidden">Target temperature</span>
+            <input
+              class="thermo__slider"
+              type="range"
+              name="target"
+              min="60"
+              max="80"
+              value="74"
+            />
+          </label>
+          <button type="button" class="thermo__step" aria-label="Increase temperature">
+            +
+          </button>
+        </form>
+        <ul class="thermo__modes" role="list">
+          <li><button type="button" class="thermo__mode-btn is-active">Heat</button></li>
+          <li><button type="button" class="thermo__mode-btn">Cool</button></li>
+          <li><button type="button" class="thermo__mode-btn">Eco</button></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

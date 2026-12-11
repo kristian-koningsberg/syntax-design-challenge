@@ -1,0 +1,140 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: Outfit, system-ui, sans-serif;
+  background: #050508;
+  color: #fafafa;
+}
+
+.stage {
+  width: min(22rem, 100%);
+}
+
+.wrap {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(165deg, #1a1035 0%, #0d1528 45%, #061018 100%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  overflow: clip;
+}
+
+.wrap__glow {
+  position: absolute;
+  width: 14rem;
+  height: 14rem;
+  top: -4rem;
+  right: -4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00f5a0 0%, transparent 65%);
+  opacity: 0.35;
+  filter: blur(2rem);
+  pointer-events: none;
+}
+
+.wrap__head {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.wrap__year {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #00f5a0;
+}
+
+.wrap__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.wrap__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.wrap__stat {
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 5%);
+  border: 1px solid rgb(255 255 255 / 6%);
+}
+
+.wrap__stat--hero {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgb(0 245 160 / 18%) 0%, rgb(255 255 255 / 4%) 100%);
+  border-color: rgb(0 245 160 / 25%);
+}
+
+.wrap__stat dt {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(250 250 250 / 50%);
+}
+
+.wrap__stat dd {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.wrap__num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.wrap__stat--hero .wrap__num {
+  font-size: 3rem;
+}
+
+.wrap__unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgb(250 250 250 / 55%);
+}
+
+.wrap__foot {
+  position: relative;
+}
+
+.wrap__badge {
+  margin: 0 0 0.5rem;
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: rgb(0 245 160 / 15%);
+  color: #7dffc8;
+}
+
+.wrap__quote {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgb(250 250 250 / 72%);
+  text-wrap: pretty;
+}

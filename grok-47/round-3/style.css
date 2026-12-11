@@ -1,0 +1,197 @@
+:root {
+  color-scheme: light dark;
+  --bg: #e7eef3;
+  --panel: #fbfcfd;
+  --ink: #102033;
+  --muted: #3e5164;
+  --danger: #7f1d2c;
+  --danger-bg: #fff1f2;
+  --line: #c4d0da;
+  --focus: #0b57d0;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141b;
+    --panel: #17202b;
+    --ink: #f4f7fa;
+    --muted: #c5d0da;
+    --danger: #ffc1c6;
+    --danger-bg: #3a161b;
+    --line: #314152;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.app {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  min-block-size: 100dvb;
+  padding: 1.5rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.notice {
+  inline-size: min(100%, 32rem);
+  padding: 1.35rem 1.3rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-block-start: 0.45rem solid var(--danger);
+  box-shadow: 0 1rem 2rem color-mix(in oklab, black 10%, transparent);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.7rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.35rem;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status svg {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  display: block;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.summary,
+.next {
+  text-wrap: pretty;
+  max-inline-size: 62ch;
+}
+
+.summary {
+  margin: 0.7rem 0 1rem;
+  font-size: 1.05rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-block: 1px solid var(--line);
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+}
+
+dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.next {
+  margin: 0.9rem 0 1rem;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+button {
+  min-block-size: 3rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  border: 2px solid transparent;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.actions button:last-child {
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+button:hover {
+  background: color-mix(in oklab, var(--ink) 88%, var(--bg));
+}
+
+.actions button:last-child:hover {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 24rem) {
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .notice,
+  button,
+  .status {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}

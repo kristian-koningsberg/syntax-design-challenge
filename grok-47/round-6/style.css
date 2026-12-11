@@ -1,0 +1,225 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f0e8;
+  --panel: #faf8f3;
+  --ink: #1c1915;
+  --muted: #4e4942;
+  --line: #ddd6c8;
+  --accent: #1f5c4d;
+  --accent-ink: #f4fff9;
+  --nav: #ebe6dc;
+  --focus: #0b57d0;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121411;
+    --panel: #1b1e1a;
+    --ink: #f4f1ea;
+    --muted: #c9c2b6;
+    --line: #33382f;
+    --accent: #9ddec8;
+    --accent-ink: #08241c;
+    --nav: #171a16;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvb;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+.frame {
+  container: app / inline-size;
+  min-block-size: 100dvb;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100dvb;
+  background: var(--panel);
+}
+
+.top {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.logo {
+  margin: 0;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+search {
+  flex: 1 1 14rem;
+}
+
+search form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input[type="search"] {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #767676;
+  border-radius: 0.4rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--nav);
+  border-inline-end: 1px solid var(--line);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.4rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a[aria-current="page"] {
+  background: var(--panel);
+  outline: 2px solid var(--accent);
+}
+
+nav span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  max-inline-size: 28rem;
+}
+
+.empty svg {
+  inline-size: 6.5rem;
+  block-size: auto;
+  margin-block-end: 0.4rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.empty p {
+  margin: 0.45rem 0 1rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+button {
+  min-block-size: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@container app (inline-size < 42rem) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  nav a {
+    flex: 1 1 auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .app,
+  nav,
+  input,
+  button,
+  nav a[aria-current="page"] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    outline-color: Highlight;
+  }
+
+  .empty svg,
+  label,
+  .empty p,
+  nav span {
+    color: CanvasText;
+  }
+}

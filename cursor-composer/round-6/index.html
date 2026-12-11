@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Empty inbox</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__toolbar">
+        <h1 class="app__title">Inbox</h1>
+        <p class="app__count" aria-live="polite">0 messages</p>
+      </header>
+      <section class="empty" aria-labelledby="empty-heading">
+        <div class="empty__illus" aria-hidden="true">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <rect x="8" y="28" width="104" height="64" rx="8" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M8 36 L60 68 L112 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="88" cy="22" r="14" fill="currentColor" opacity="0.12" />
+          </svg>
+        </div>
+        <h2 id="empty-heading" class="empty__heading">You’re all caught up</h2>
+        <p class="empty__text">
+          No new mail right now. Messages you archive or snooze will land back here when they’re due.
+        </p>
+        <a class="empty__link" href="#">Compose a message</a>
+      </section>
+    </main>
+  </body>
+</html>

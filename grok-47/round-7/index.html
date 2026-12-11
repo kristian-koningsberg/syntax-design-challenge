@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiln — living room</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <form class="device" action="/climate" method="post" aria-labelledby="room-name">
+        <p class="brand">Kiln</p>
+        <h1 id="room-name">Living room</h1>
+        <p class="readout">
+          <span class="degrees">21.5°</span>
+          <span class="caption">Room temperature</span>
+        </p>
+        <p class="meta">Humidity 41%</p>
+
+        <div class="field">
+          <label for="target">Target temperature</label>
+          <input
+            id="target"
+            name="target"
+            type="range"
+            min="16"
+            max="28"
+            step="0.5"
+            value="21"
+          />
+          <div class="scale">
+            <span>16°</span>
+            <span>28°</span>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Mode</legend>
+          <label for="heat">
+            <input type="radio" id="heat" name="mode" value="heat" checked />
+            <span>Heat</span>
+          </label>
+          <label for="cool">
+            <input type="radio" id="cool" name="mode" value="cool" />
+            <span>Cool</span>
+          </label>
+          <label for="auto">
+            <input type="radio" id="auto" name="mode" value="auto" />
+            <span>Auto</span>
+          </label>
+        </fieldset>
+
+        <label class="away" for="away">
+          <input type="checkbox" id="away" name="away" value="away" />
+          <span>Away, hold at 16°</span>
+        </label>
+
+        <button type="submit">Save climate</button>
+      </form>
+    </main>
+  </body>
+</html>

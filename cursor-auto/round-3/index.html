@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transfer failed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="fail" role="alert" aria-labelledby="fail-title">
+        <div class="fail__icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="3" />
+            <path
+              d="M22 22l20 20M42 22L22 42"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <h1 id="fail-title">Transfer couldn’t be completed</h1>
+        <p class="fail__copy">
+          We couldn’t send <strong>kr 2&nbsp;450.00</strong> to
+          <strong>Maya Lind</strong>. Your balance wasn’t charged.
+        </p>
+        <dl class="fail__details">
+          <div>
+            <dt>Reason</dt>
+            <dd>Recipient bank temporarily unavailable</dd>
+          </div>
+          <div>
+            <dt>Reference</dt>
+            <dd>TX-9F2C-8841</dd>
+          </div>
+        </dl>
+        <div class="fail__actions">
+          <button type="button" class="btn btn--primary">Try again</button>
+          <button type="button" class="btn btn--ghost">Back to accounts</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  font-family: Rubik, system-ui, sans-serif;
+  background: #1a1428;
+  background-image: radial-gradient(circle at 50% 0%, #4a3570 0%, transparent 50%);
+  color: #1a1028;
+}
+
+.stage {
+  width: min(16rem, 100%);
+}
+
+.tc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.85rem;
+  padding: 0.65rem;
+  background: linear-gradient(145deg, #ffd54f 0%, #ffb300 35%, #ff8f00 100%);
+  border: 3px solid #fff;
+  box-shadow:
+    0 0.25rem 0 #c67c00,
+    0 1.25rem 2.5rem rgb(0 0 0 / 45%);
+  overflow: clip;
+}
+
+.tc__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 45%) 45%,
+    transparent 55%
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.tc__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0.35rem 0.5rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tc__rarity {
+  margin: 0;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  background: rgb(255 255 255 / 35%);
+}
+
+.tc__series {
+  margin: 0;
+}
+
+.tc__portrait {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, #5c6bc0 0%, #3949ab 100%);
+  border: 2px solid rgb(255 255 255 / 50%);
+  text-align: center;
+}
+
+.tc__avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #81d4fa 0%, #4fc3f7 100%);
+  border: 3px solid #fff;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.75rem;
+  color: #1565c0;
+  text-shadow: 0 2px 0 rgb(255 255 255 / 40%);
+}
+
+.tc__location {
+  margin: 0.5rem 0 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 85%);
+}
+
+.tc__body {
+  margin-top: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+  background: #fffef8;
+  border: 2px solid rgb(0 0 0 / 8%);
+  flex: 1;
+}
+
+.tc__name {
+  margin: 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.tc__class {
+  margin: 0.2rem 0 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5d4037;
+}
+
+.tc__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+}
+
+.tc__stats div {
+  text-align: center;
+  padding: 0.35rem 0.2rem;
+  border-radius: 0.35rem;
+  background: #fff3e0;
+  border: 1px solid rgb(255 143 0 / 25%);
+}
+
+.tc__stats dt {
+  margin: 0;
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #8d6e63;
+}
+
+.tc__stats dd {
+  margin: 0.1rem 0 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.1rem;
+  color: #e65100;
+}
+
+.tc__flavor {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: #4e342e;
+}
+
+.tc__flavor strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tc__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  padding: 0 0.35rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.tc__copyright,
+.tc__number {
+  margin: 0;
+}

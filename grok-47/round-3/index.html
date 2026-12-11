@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northline — transfer failed</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <p class="brand">Northline</p>
+      <section class="notice" role="alert" aria-labelledby="fail-title">
+        <p class="status">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 7v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+          </svg>
+          Failed
+        </p>
+        <h1 id="fail-title">The transfer didn’t go through</h1>
+        <p class="summary">
+          Ada Holm’s bank declined 2&nbsp;400,00&nbsp;kr. The money is still in your
+          Everyday account.
+        </p>
+        <dl>
+          <div>
+            <dt>From</dt>
+            <dd>Everyday ···· 4412</dd>
+          </div>
+          <div>
+            <dt>To</dt>
+            <dd>Ada Holm</dd>
+          </div>
+          <div>
+            <dt>Amount</dt>
+            <dd>2&nbsp;400,00 kr</dd>
+          </div>
+          <div>
+            <dt>When</dt>
+            <dd><time datetime="2026-12-11T15:41">11 Dec 2026, 15:41</time></dd>
+          </div>
+          <div>
+            <dt>Reference</dt>
+            <dd>NL-20491</dd>
+          </div>
+        </dl>
+        <p class="next">
+          Check the account number, then try again. If it fails a second time, Ada
+          needs to ask her bank to accept the payment.
+        </p>
+        <div class="actions">
+          <button type="button">Try again</button>
+          <button type="button">Back to accounts</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
